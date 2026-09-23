@@ -173,25 +173,25 @@ The field data collection is powered by an XLSForm v2 spreadsheet (`ATI_Farmers_
 ```mermaid
 flowchart TD
     subgraph "Field Level"
-        A[Enumerator Tablet (ODK Collect)]
+        A["Enumerator Tablet (ODK Collect)"]
     end
     
     subgraph "ODK Central Server"
-        B[Centralised Database]
+        B["Centralised Database"]
     end
     
     subgraph "Integration Middleware"
-        C[Webhook Trigger / Polling]
-        D[Payload Transformer / Mapper]
+        C["Webhook Trigger / Polling"]
+        D["Payload Transformer / Mapper"]
     end
     
     subgraph "OpenG2P Gen 2 API"
-        E[POST /api/intake-form/farmer/submission]
+        E["POST /api/intake-form/farmer/submission"]
     end
     
     subgraph "Registry Postgres"
-        F[(g2p_intake_form_farmers)]
-        G[(g2p_intake_form_lands...)]
+        F[("g2p_intake_form_farmers")]
+        G[("g2p_intake_form_lands...")]
     end
 
     A -- "Submit Forms (Offline/Sync)" --> B
